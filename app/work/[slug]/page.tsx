@@ -1,3 +1,4 @@
+import { InteractiveHeadline } from '@/components/interactive-headline'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -26,20 +27,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-const sectionLinks = [
-  ['problem', 'The challenge'],
-  ['flow', 'How it works'],
-  ['approach', 'The approach'],
-  ['build', 'Behind the build'],
-  ['outcome', 'Takeaway'],
-] as const
-
 export default async function CaseStudyPage({ params }: Props) {
   const { slug } = await params
   const projectIndex = PROJECTS.findIndex((item) => item.slug === slug)
   const project = PROJECTS[projectIndex]
   const story = CASE_STUDIES[slug]
   if (!project || !story) notFound()
+  const sectionLinks = [
+    ['problem', 'Problem'],
+    ['ownership', 'My ownership'],
+    ...story.sections.map(({ id, title }) => [id, title]),
+    ['outcome', 'Results'],
+    ['evidence', 'Evidence'],
+  ]
   const nextProject = PROJECTS[(projectIndex + 1) % PROJECTS.length]
   const nextStory = CASE_STUDIES[nextProject.slug]
 
@@ -51,7 +51,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
       <header className="space-y-4">
         <p className="text-xs font-medium uppercase tracking-[0.18em] text-zinc-500">{story.eyebrow}</p>
-        <h1 className="text-3xl font-medium tracking-tight text-zinc-950 dark:text-white sm:text-4xl">{project.name}</h1>
+        <h1 className="text-3xl font-medium tracking-tight text-zinc-950 dark:text-white sm:text-4xl"><InteractiveHeadline text={project.name} /></h1>
         <p className="max-w-xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">{story.overview}</p>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-zinc-500">
           <span><span className="text-zinc-400">Role</span> · {story.role}</span>
@@ -68,22 +68,16 @@ export default async function CaseStudyPage({ params }: Props) {
       <div className="mt-9 grid gap-10 sm:grid-cols-[minmax(0,1fr)_150px]">
         <div className="min-w-0 space-y-10">
           <section id="problem" className="scroll-mt-8 space-y-3">
-            <p className="text-xs font-medium uppercase tracking-[0.16em] text-zinc-500">01 · The challenge</p>
-            <h2 className="text-xl font-medium tracking-tight text-zinc-950 dark:text-white">A problem worth smoothing out</h2>
+            <p className="text-xs font-medium uppercase tracking-[0.16em] text-zinc-500">01 · Problem</p>
+            <h2 className="text-xl font-medium tracking-tight text-zinc-950 dark:text-white">The problem</h2>
             <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{story.problem}</p>
           </section>
 
-          <section id="flow" className="scroll-mt-8 space-y-4">
-            <p className="text-xs font-medium uppercase tracking-[0.16em] text-zinc-500">02 · The experience</p>
-            <h2 className="text-xl font-medium tracking-tight text-zinc-950 dark:text-white">How it works</h2>
-            <ol className="space-y-2">
-              {story.flow.map((step, index) => (
-                <li key={step.title} className="flex gap-3 rounded-xl border border-zinc-200 p-3 dark:border-zinc-800">
-                  <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-zinc-100 text-xs font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">{String(index + 1).padStart(2, '0')}</span>
-                  <div className="space-y-0.5"><h3 className="text-sm font-medium text-zinc-900 dark:text-zinc-100">{step.title}</h3><p className="text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">{step.description}</p></div>
-                </li>
-              ))}
-            </ol>
+          <section id="ownership" className="scroll-mt-8 flex flex-col gap-3">
+            <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">02 · Ownership</p>
+            <h2 className="text-xl font-medium tracking-tight text-foreground">What I built</h2>
+            <p className="text-sm leading-relaxed text-muted-foreground">{story.approach}</p>
+            <p className="text-sm leading-relaxed text-muted-foreground"><span className="font-medium text-foreground">Stack:</span> {project.techStack.join(', ')}.</p>
           </section>
 
           {story.sections.map((section, index) => (
@@ -97,14 +91,21 @@ export default async function CaseStudyPage({ params }: Props) {
           ))}
 
           <section id="outcome" className="scroll-mt-8 space-y-3 rounded-2xl bg-zinc-100 p-5 dark:bg-zinc-900">
-            <p className="text-xs font-medium uppercase tracking-[0.16em] text-zinc-500">05 · Takeaway</p>
-            <h2 className="text-xl font-medium tracking-tight text-zinc-950 dark:text-white">A more connected experience</h2>
+            <p className="text-xs font-medium uppercase tracking-[0.16em] text-zinc-500">{String(story.sections.length + 3).padStart(2, '0')} · Results</p>
+            <h2 className="text-xl font-medium tracking-tight text-zinc-950 dark:text-white">What shipped</h2>
             <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{story.outcome}</p>
           </section>
 
-          <section aria-label="Project links" className="flex flex-wrap gap-3">
+          <section id="evidence" className="scroll-mt-8 flex flex-col gap-3">
+            <h2 className="text-xl font-medium tracking-tight text-foreground">Evidence</h2>
+            <p className="text-sm leading-relaxed text-muted-foreground">Explore the project preview above, try the live application, or review the source.</p>
+            <ul className="flex flex-col gap-2 text-sm">
+              {story.evidence.map(({ label, href }) => <li key={href}><a href={href} target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-4">{label} ↗</a></li>)}
+            </ul>
+          <div className="flex flex-wrap gap-3">
             <a href={project.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-zinc-950 px-4 py-2.5 text-xs font-medium text-white transition-colors hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200">Visit {project.name} <ArrowUpRight aria-hidden="true" className="size-3.5" /></a>
             {project.repoLink && <a href={project.repoLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-zinc-300 px-4 py-2.5 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-900">View source <ArrowUpRight aria-hidden="true" className="size-3.5" /></a>}
+          </div>
           </section>
         </div>
 

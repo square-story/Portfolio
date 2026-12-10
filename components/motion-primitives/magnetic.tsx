@@ -5,6 +5,7 @@ import {
   motion,
   useMotionValue,
   useSpring,
+  useReducedMotion,
   type SpringOptions,
 } from 'motion/react';
 
@@ -25,6 +26,7 @@ export function Magnetic({
   actionArea = 'self',
   springOptions = SPRING_CONFIG,
 }: MagneticProps) {
+  const shouldReduceMotion = useReducedMotion();
   const [isHovered, setIsHovered] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -35,6 +37,12 @@ export function Magnetic({
   const springY = useSpring(y, springOptions);
 
   useEffect(() => {
+    const pointerQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
+    if (shouldReduceMotion || !pointerQuery.matches) {
+      x.set(0);
+      y.set(0);
+      return;
+    }
     const calculateDistance = (e: MouseEvent) => {
       if (ref.current) {
         const rect = ref.current.getBoundingClientRect();
@@ -61,7 +69,7 @@ export function Magnetic({
     return () => {
       document.removeEventListener('mousemove', calculateDistance);
     };
-  }, [ref, isHovered, intensity, range]);
+  }, [isHovered, intensity, range, shouldReduceMotion, x, y]);
 
   useEffect(() => {
     if (actionArea === 'parent' && ref.current?.parentElement) {
@@ -99,11 +107,12 @@ export function Magnetic({
   return (
     <motion.div
       ref={ref}
+      onFocusCapture={() => { x.set(0); y.set(0); }}
       onMouseEnter={actionArea === 'self' ? handleMouseEnter : undefined}
       onMouseLeave={actionArea === 'self' ? handleMouseLeave : undefined}
       style={{
-        x: springX,
-        y: springY,
+        x: shouldReduceMotion ? 0 : springX,
+        y: shouldReduceMotion ? 0 : springY,
       }}
     >
       {children}

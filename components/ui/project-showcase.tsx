@@ -39,7 +39,7 @@ export function ProjectShowcase() {
 
   return (
     <section onMouseMove={handleMouseMove} className="relative w-full py-16">
-      <h1 className="mb-8 text-balance text-sm font-medium uppercase tracking-wide text-muted-foreground">Selected Work</h1>
+      <h2 className="mb-8 text-balance text-sm font-medium uppercase tracking-wide text-muted-foreground">Independent projects</h2>
 
       <motion.div
         aria-hidden="true"
@@ -80,12 +80,12 @@ export function ProjectShowcase() {
                   className="min-w-0 flex-1 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4"
                 >
                   <div className="inline-flex items-center gap-2">
-                    <h2 className="text-lg font-medium tracking-tight text-foreground">
+                    <h3 className="text-lg font-medium tracking-tight text-foreground">
                       <span className="relative">
                         {project.name}
                         <span className={`absolute -bottom-0.5 left-0 h-px bg-foreground transition-[width] duration-300 ease-out ${hoveredIndex === index ? "w-full" : "w-0"}`} />
                       </span>
-                    </h2>
+                    </h3>
                     <ArrowUpRight aria-hidden="true" className={`size-4 text-muted-foreground transition-[opacity,transform] duration-200 ease-out ${hoveredIndex === index ? "translate-x-0 translate-y-0 opacity-100" : "-translate-x-2 translate-y-2 opacity-0"}`} />
                   </div>
                   <p className={`mt-1 text-sm leading-relaxed transition-colors duration-200 ${hoveredIndex === index ? "text-foreground/70" : "text-muted-foreground"}`}>{project.description}</p>

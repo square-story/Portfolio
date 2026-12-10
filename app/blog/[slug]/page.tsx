@@ -1,3 +1,4 @@
+import { InteractiveHeadline } from '@/components/interactive-headline'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { formatDate, getBlogPosts, getPost } from '@/app/blog/utils'
@@ -109,7 +110,7 @@ export default async function Blog(props: { params: Promise<{ slug: string }> })
                 )}
 
                 <h1 className="mb-4 text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 md:text-5xl">
-                    {post.metadata.title}
+                    <InteractiveHeadline text={post.metadata.title} />
                 </h1>
 
                 <div className="flex items-center justify-center space-x-4 text-sm text-zinc-500 dark:text-zinc-400">

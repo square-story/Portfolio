@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og'
 
 export function GET(request: Request) {
-  const title = new URL(request.url).searchParams.get('title')?.slice(0, 120) || 'Full Stack Engineer'
+  const title = new URL(request.url).searchParams.get('title')?.slice(0, 120) || 'Full Stack Developer'
 
   return new ImageResponse(
     (
