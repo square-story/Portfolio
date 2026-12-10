@@ -80,6 +80,7 @@ export function ProjectShowcase() {
                   className="min-w-0 flex-1 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4"
                 >
                   <div className="inline-flex items-center gap-2">
+                    <Image src={`/brands/${project.slug}.ico`} alt="" width={20} height={20} className="size-5 shrink-0 rounded-sm object-contain" />
                     <h3 className="text-lg font-medium tracking-tight text-foreground">
                       <span className="relative">
                         {project.name}

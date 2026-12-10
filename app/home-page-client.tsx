@@ -1,6 +1,9 @@
 'use client'
 
 import Link from 'next/link'
+import { useWebHaptics } from 'web-haptics/react'
+import { useSound } from '@/hooks/use-sound'
+import { clickSoftSound } from '@/lib/click-soft'
 import { motion, useReducedMotion } from 'motion/react'
 import Image from 'next/image'
 import { ArrowUpRight, BriefcaseBusiness, FileDown, Mail } from 'lucide-react'
@@ -10,18 +13,24 @@ import { InteractiveHeadline } from '@/components/interactive-headline'
 const SELECTED_WORK = [
     {
         name: 'Creeto AI',
+        logo: '/brands/creeto-light.ico',
+        darkLogo: '/brands/creeto-dark.ico',
         label: 'Founding engineer',
         description: 'Helped a four-person team launch an AI video platform in two months.',
         href: '/work#professional-experience',
     },
     {
         name: 'Blipko',
+        logo: '/brands/blipko.ico',
+        darkLogo: undefined,
         label: 'Independent project',
         description: 'A conversational budget tracker I design, build, and maintain.',
         href: '/work/blipko',
     },
     {
         name: 'Inspecto',
+        logo: '/brands/inspecto.ico',
+        darkLogo: undefined,
         label: 'Independent project',
         description: 'Vehicle inspections with booking, payments, and real-time updates.',
         href: '/work/inspecto',
@@ -30,6 +39,8 @@ const SELECTED_WORK = [
 
 export default function HomePageClient() {
     const shouldReduceMotion = useReducedMotion()
+    const { trigger } = useWebHaptics()
+    const [playClick] = useSound(clickSoftSound)
 
     return (
         <motion.div
@@ -40,9 +51,16 @@ export default function HomePageClient() {
         >
             <section aria-labelledby="intro-heading" className="flex flex-col items-start gap-6">
                 <div className="flex items-center gap-4">
-                    <div className="size-16 shrink-0 overflow-hidden rounded-full bg-secondary ring-1 ring-border">
+                    <motion.button
+                        type="button"
+                        aria-label="Play profile click effect"
+                        className="size-16 shrink-0 cursor-pointer overflow-hidden rounded-full bg-secondary ring-1 ring-border focus-visible:outline-2 focus-visible:outline-offset-4"
+                        whileTap={shouldReduceMotion ? undefined : { scale: 0.92 }}
+                        transition={{ type: 'spring', stiffness: 400, damping: 22 }}
+                        onClick={() => { trigger('medium'); playClick(); }}
+                    >
                         <Image src="/instagram-profile.png" alt="Mohammed Sadik K P" width={64} height={64} priority className="size-full object-cover" />
-                    </div>
+                    </motion.button>
                     <div className="flex min-w-0 flex-col gap-1.5">
                         <h1 id="intro-heading" className="text-balance text-2xl font-semibold leading-tight tracking-tight text-foreground sm:text-[28px]">MOHAMMED SADIK K P</h1>
                         <p className="text-[15px] leading-6 text-muted-foreground"><InteractiveHeadline text="Full Stack Developer" /></p>
@@ -85,7 +103,11 @@ export default function HomePageClient() {
                             <Link href={work.href} className="group flex items-start justify-between gap-4 rounded-sm py-6 focus-visible:outline-2 focus-visible:outline-offset-4">
                                 <div className="flex flex-col gap-2">
                                     <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                                        <span className="inline-flex items-center gap-2">
+                                            <Image src={work.logo} alt="" width={20} height={20} className={work.darkLogo ? 'size-5 shrink-0 rounded-sm object-contain dark:hidden' : 'size-5 shrink-0 rounded-sm object-contain'} />
+                                            {work.darkLogo && <Image src={work.darkLogo} alt="" width={20} height={20} className="hidden size-5 shrink-0 rounded-sm object-contain dark:block" />}
                                         <h3 className="text-base font-medium text-foreground decoration-border underline-offset-4 group-hover:underline">{work.name}</h3>
+                                        </span>
                                         <span className="text-xs text-muted-foreground">{work.label}</span>
                                     </div>
                                     <p className="max-w-md text-sm leading-6 text-muted-foreground">{work.description}</p>
