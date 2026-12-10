@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Github, UserRound, Layers } from 'lucide-react'
 import { CASE_STUDIES, PROJECTS } from '@/app/data'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -51,13 +51,13 @@ export default async function CaseStudyPage({ params }: Props) {
 
       <header className="space-y-4">
         <p className="text-xs font-medium uppercase tracking-[0.18em] text-zinc-500">{story.eyebrow}</p>
-        <h1 className="text-3xl font-medium tracking-tight text-zinc-950 dark:text-white sm:text-4xl"><InteractiveHeadline text={project.name} /></h1>
+        <h1 className="flex items-center gap-3 text-3xl font-medium tracking-tight text-zinc-950 dark:text-white sm:text-4xl"><Image src={`/brands/${project.slug}.ico`} alt="" width={32} height={32} className="size-8 shrink-0 rounded-sm object-contain" /><InteractiveHeadline text={project.name} /></h1>
         <p className="max-w-xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">{story.overview}</p>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-zinc-500">
-          <span><span className="text-zinc-400">Role</span> · {story.role}</span>
-          <span><span className="text-zinc-400">Type</span> · {project.category}</span>
-          <a href={project.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-zinc-900 hover:underline dark:text-zinc-100">Visit project <ArrowUpRight aria-hidden="true" className="size-3" /></a>
-          {project.repoLink && <a href={project.repoLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-zinc-900 hover:underline dark:hover:text-white">Source <ArrowUpRight aria-hidden="true" className="size-3" /></a>}
+          <span className="inline-flex items-center gap-1.5"><UserRound aria-hidden="true" className="size-3.5 shrink-0" /><span className="text-zinc-400">Role</span> · {story.role}</span>
+          <span className="inline-flex items-center gap-1.5"><Layers aria-hidden="true" className="size-3.5 shrink-0" /><span className="text-zinc-400">Type</span> · {project.category}</span>
+          <a href={project.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-zinc-900 hover:underline dark:text-zinc-100"><Image src={`/brands/${project.slug}.ico`} alt="" width={14} height={14} className="size-3.5 object-contain" />Visit project <ArrowUpRight aria-hidden="true" className="size-3" /></a>
+          {project.repoLink && <a href={project.repoLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-zinc-900 hover:underline dark:hover:text-white"><Github aria-hidden="true" className="size-3.5" />Source <ArrowUpRight aria-hidden="true" className="size-3" /></a>}
         </div>
       </header>
 
@@ -102,9 +102,15 @@ export default async function CaseStudyPage({ params }: Props) {
             <ul className="flex flex-col gap-2 text-sm">
               {story.evidence.map(({ label, href }) => <li key={href}><a href={href} target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-4">{label} ↗</a></li>)}
             </ul>
-          <div className="flex flex-wrap gap-3">
-            <a href={project.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-zinc-950 px-4 py-2.5 text-xs font-medium text-white transition-colors hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200">Visit {project.name} <ArrowUpRight aria-hidden="true" className="size-3.5" /></a>
-            {project.repoLink && <a href={project.repoLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-zinc-300 px-4 py-2.5 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-900">View source <ArrowUpRight aria-hidden="true" className="size-3.5" /></a>}
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium">
+            <a href={project.link} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4">
+              <Image src={`/brands/${project.slug}.ico`} alt="" width={16} height={16} className="size-4 object-contain" />
+              Visit {project.name} <ArrowUpRight aria-hidden="true" className="size-3.5" />
+            </a>
+            {project.repoLink && <a href={project.repoLink} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4">
+              <Github aria-hidden="true" className="size-4" />
+              View source <ArrowUpRight aria-hidden="true" className="size-3.5" />
+            </a>}
           </div>
           </section>
         </div>
