@@ -50,19 +50,19 @@ export default function HomePageClient() {
             transition={{ duration: 0.3 }}
         >
             <section aria-labelledby="intro-heading" className="flex flex-col items-start gap-6">
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-3">
                     <motion.button
                         type="button"
                         aria-label="Play profile click effect"
-                        className="size-16 shrink-0 cursor-pointer overflow-hidden rounded-full bg-secondary ring-1 ring-border focus-visible:outline-2 focus-visible:outline-offset-4"
+                        className="size-12 shrink-0 cursor-pointer overflow-hidden rounded-full bg-secondary ring-1 ring-border focus-visible:outline-2 focus-visible:outline-offset-4"
                         whileTap={shouldReduceMotion ? undefined : { scale: 0.92 }}
                         transition={{ type: 'spring', stiffness: 400, damping: 22 }}
                         onClick={() => { trigger('medium'); playClick(); }}
                     >
-                        <Image src="/instagram-profile.png" alt="Mohammed Sadik K P" width={64} height={64} priority className="size-full object-cover" />
+                        <Image src="/instagram-profile.png" alt="Mohammed Sadik K P" width={48} height={48} priority className="size-full object-cover" />
                     </motion.button>
-                    <div className="flex min-w-0 flex-col gap-1.5">
-                        <h1 id="intro-heading" className="text-balance text-2xl font-semibold leading-tight tracking-tight text-foreground sm:text-[28px]">MOHAMMED SADIK K P</h1>
+                    <div className="flex min-w-0 flex-col gap-0.5">
+                        <h1 id="intro-heading" className="text-balance text-base font-semibold leading-6 tracking-tight text-foreground">MOHAMMED SADIK K P</h1>
                         <p className="text-[15px] leading-6 text-muted-foreground"><InteractiveHeadline text="Full Stack Developer" /></p>
                     </div>
                 </div>
